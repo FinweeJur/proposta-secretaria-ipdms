@@ -306,7 +306,7 @@
  </div>
  <h3>Iniciativa</h3>
  <p>Quem quiser ajudar, pode. <br> Abrimos chamada para <strong>voluntários/as filiados/as</strong> atuarem na <strong>comunicação</strong> e nos <strong>GTs</strong>.<br> Respondemos em até <strong>7 dias</strong>.</p>
- <a class="btn btn--light" href="mailto:secretaria@ipdms.org.br?subject=Quero%20ajudar%20-%20comunica%C3%A7%C3%A3o%20e%20GTs">
+ <a class="btn btn--light" data-magnetic="0.18" href="mailto:secretaria@ipdms.org.br?subject=Quero%20ajudar%20-%20comunica%C3%A7%C3%A3o%20e%20GTs">
  Quero ajudar
  <span class="icon" aria-hidden="true"><svg class="lucide" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span>
  </a>
@@ -709,7 +709,7 @@
  <span class="cta-icon" aria-hidden="true"><svg class="lucide" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /> <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /> <path d="m2 15 6 6" /> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></svg></span>
  <h3>Quero ajudar</h3>
  <p>Voluntários/as <strong>filiados/as</strong> podem atuar na <strong>comunicação</strong> e nos <strong>GTs</strong>. A resposta chega em até <strong>7 dias</strong>. </p>
- <a class="btn btn--gold" href="mailto:secretaria@ipdms.org.br?subject=Quero%20ajudar%20-%20comunica%C3%A7%C3%A3o%20e%20GTs">
+ <a class="btn btn--gold" data-magnetic="0.18" href="mailto:secretaria@ipdms.org.br?subject=Quero%20ajudar%20-%20comunica%C3%A7%C3%A3o%20e%20GTs">
  Quero ajudar
  <span class="icon" aria-hidden="true"><svg class="lucide" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span>
  </a>
@@ -787,5 +787,26 @@
  else if (desktop.addListener) desktop.addListener(handleChange);
  })();
  </script>
+<script>
+  (function () {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+      var strength = parseFloat(el.getAttribute('data-magnetic')) || 0.2;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        el.style.setProperty('--mx', clamp(dx * strength, -10, 10).toFixed(1) + 'px');
+        el.style.setProperty('--my', clamp(dy * strength, -10, 10).toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.setProperty('--mx', '0px');
+        el.style.setProperty('--my', '0px');
+      });
+    });
+  })();
+</script>
 </body>
 </html>

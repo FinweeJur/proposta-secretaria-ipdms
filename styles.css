@@ -2348,3 +2348,46 @@ html.js .nav-list a {
     transform: none;
   }
 }
+
+/* ============================================================
+   Microinterações: hover lift (cards) + botão magnético
+   ============================================================ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature-card,
+  .priority,
+  .work-card,
+  .channel-card,
+  .doc-card,
+  .cta-card,
+  .board-card {
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+
+  .feature-card:hover,
+  .priority:hover,
+  .work-card:hover,
+  .channel-card:hover,
+  .doc-card:hover,
+  .cta-card:hover,
+  .board-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 28px 54px -38px rgba(94, 37, 0, .62);
+  }
+
+  .btn:hover {
+    box-shadow: 0 20px 36px -22px rgba(58, 28, 0, .82);
+  }
+}
+
+.btn[data-magnetic],
+.btn[data-magnetic]:hover {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-magnetic],
+  .btn[data-magnetic]:hover {
+    transform: none !important;
+  }
+}
